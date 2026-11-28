@@ -163,7 +163,9 @@ MU_DEFINE_ENUM_CLASS_STRINGS(enumName, ...)
 
 `enumName` is a single identifier naming the enum type; for a type inside a namespace or a class declare an alias first (for example `using COLOR = shapes::Color;`). The remaining arguments are at least one bare enumerator name (`kRed`, not `COLOR::kRed`).
 
-The generated `MU_<enumName>_ToString` returns the name of the first listed enumerator equal to the value, or "UNKNOWN" if none matches.
+The generated `MU_<enumName>_ToString` returns `enumName::` followed by the name of the listed enumerator equal to the value, or "UNKNOWN" if none matches.
+
+`MU_DEFINE_ENUM_CLASS_STRINGS` goes in one .cpp file; other .cpp files that use `MU_ENUM_TO_STRING` for the enum declare it with `MU_DECLARE_ENUM_STRINGS(enumName)`.
 
 Note: `MU_ENUM_VALUE` prints the number as `int`, so with `PRI_MU_ENUM` the number is only exact for values that fit in an `int`.
 
@@ -174,5 +176,5 @@ using COLOR = shapes::Color; /*enum class Color { kRed, kGreen };*/
 
 MU_DEFINE_ENUM_CLASS_STRINGS(COLOR, kRed, kGreen)
 
-MU_ENUM_TO_STRING(COLOR, COLOR::kGreen) => "kGreen"
+MU_ENUM_TO_STRING(COLOR, COLOR::kGreen) => "COLOR::kGreen"
 ```

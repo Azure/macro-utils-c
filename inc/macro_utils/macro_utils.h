@@ -334,7 +334,7 @@ typedef enum MU_ENUM_VALUE_CONTAINS_EQUAL_TAG
 #define MU_INTERNAL_ENUM_CLASS_VALUE_TO_STRING(enumName, enumValue) \
     if (value == enumName::enumValue) \
     { \
-        return MU_TOSTRING(enumValue); \
+        return MU_TOSTRING(enumName) "::" MU_TOSTRING(enumValue); \
     }
 
 /*MU_DEFINE_ENUM_CLASS_STRINGS goes to one .cpp and generates MU_ENUM_TO_STRING support for a C++ enum*/
